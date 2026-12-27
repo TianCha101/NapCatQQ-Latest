@@ -120,6 +120,9 @@ jobs:
       GH_TOKEN: ${{ secrets.NAPCAT_BUILD }}
       NAPCAT_VERSION: ${{ needs.get-version.outputs.latest_tag }}
     steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v5
+
       - name: Use Node.js 22.x
         uses: actions/setup-node@v6
         with:
