@@ -9,8 +9,8 @@ on:
         type: string
 
 env:
-  QQ_URL_X86_64: 'https://qqdl.gtimg.cn/qqfile/QQNT/9.9.36/beta/9ee04bef/linuxqq_3.2.34-53644_x86_64.AppImage'
-  QQ_URL_ARM64: 'https://qqdl.gtimg.cn/qqfile/QQNT/9.9.36/beta/9ee04bef/linuxqq_3.2.34-53644_arm64.AppImage'
+  RAW_QQ_URL_X86_64: 'https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/1f13231a/QQ_3.2.36_261216_x86_64_01.AppImage'
+  RAW_QQ_URL_ARM64: 'https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/1f13231a/QQ_3.2.36_261216_arm64_01.AppImage'
 
 jobs:
   get-version:
@@ -97,37 +97,21 @@ jobs:
           curl -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer $GH_TOKEN" \
-            https://api.github.com/repos/NapNeko/NapCat-Docker/actions/workflows/docker-publish.yml/dispatches \
+            https://api.github.com/repos/laowumdzz/NapCat-Docker/actions/workflows/docker-publish.yml/dispatches \
             -d "{\"ref\":\"main\",\"inputs\":{\"napcat_version\":\"${NAPCAT_VERSION}\"}}"
 
-  framework-docker:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Trigger NapCat-Framework-Docker docker-publish workflow
-        env:
-          GH_TOKEN: ${{ secrets.NAPCAT_BUILD }}
-        run: |
-          curl -X POST \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            https://api.github.com/repos/NapNeko/NapCat.Docker.Framework/actions/workflows/docker-image.yml/dispatches \
-            -d '{"ref":"main"}'
-
-  appimage:
-    needs: get-version
-    runs-on: ubuntu-latest
-    steps:
-      - name: Trigger NapCat AppImage build workflow
-        env:
-          GH_TOKEN: ${{ secrets.NAPCAT_BUILD }}
-          NAPCAT_VERSION: ${{ needs.get-version.outputs.latest_tag }}
-        run: |
-          echo "Debug: Triggering NapCat AppImage with napcat_version=${NAPCAT_VERSION}"
-          curl -X POST \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            https://api.github.com/repos/NapNeko/NapCatAppImageBuild/actions/workflows/release.yml/dispatches \
-            -d "{\"ref\":\"main\",\"inputs\":{\"napcat_version\":\"${NAPCAT_VERSION}\",\"qq_version_x86_64\":\"${{ env.QQ_URL_X86_64 }}\",\"qq_version_arm64\":\"${{ env.QQ_URL_ARM64 }}\"}}"
+#  framework-docker:
+#    runs-on: ubuntu-latest
+#    steps:
+#      - name: Trigger NapCat-Framework-Docker docker-publish workflow
+#        env:
+#          GH_TOKEN: ${{ secrets.NAPCAT_BUILD }}
+#        run: |
+#          curl -X POST \
+#            -H "Accept: application/vnd.github+json" \
+#            -H "Authorization: Bearer $GH_TOKEN" \
+#            https://api.github.com/repos/laowumdzz/NapCat.Docker.Framework/actions/workflows/docker-image.yml/dispatches \
+#            -d '{"ref":"main"}'
 
   node-shell:
     needs: get-version
@@ -136,14 +120,28 @@ jobs:
       GH_TOKEN: ${{ secrets.NAPCAT_BUILD }}
       NAPCAT_VERSION: ${{ needs.get-version.outputs.latest_tag }}
     steps:
+      - name: Use Node.js 22.x
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22.x
+
+      - name: Get QQ download sign
+        run: |
+          cp .github/scripts/sign.js /tmp/
+          echo "Info: Getting QQ download sign"
+          QQ_URL_X86_64=$(node -e 'const { signDownload } = require("/tmp/sign.js"); signDownload(process.argv[1]).then(r => process.stdout.write(r.url)).catch(e => { console.error(e); process.exit(1); });' "${{ env.RAW_QQ_URL_X86_64 }}")
+          QQ_URL_ARM64=$(node -e 'const { signDownload } = require("/tmp/sign.js"); signDownload(process.argv[1]).then(r => process.stdout.write(r.url)).catch(e => { console.error(e); process.exit(1); });' "${{ env.RAW_QQ_URL_ARM64 }}")
+          echo "QQ_URL_X86_64=$QQ_URL_X86_64" >> $GITHUB_ENV
+          echo "QQ_URL_ARM64=$QQ_URL_ARM64" >> $GITHUB_ENV
+
       - name: Trigger NapCat NodeLoader release workflow
         run: |
           echo "Debug: Triggering NapCat NodeLoader release with napcat_version=${NAPCAT_VERSION}"
           curl -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer $GH_TOKEN" \
-            https://api.github.com/repos/NapNeko/NapCatLinuxNodeLoader/actions/workflows/release.yml/dispatches \
-            -d "{\"ref\":\"main\",\"inputs\":{\"napcat_version\":\"${NAPCAT_VERSION}\",\"qq_url_amd64\":\"${{ env.QQ_URL_X86_64 }}\",\"qq_url_arm64\":\"${{ env.QQ_URL_ARM64 }}\"}}"
+            https://api.github.com/repos/laowumdzz/NapCatLinuxNodeLoader/actions/workflows/release.yml/dispatches \
+            -d "{\"ref\":\"main\",\"inputs\":{\"napcat_version\":\"${NAPCAT_VERSION}\",\"qq_url_amd64\":\"$QQ_URL_X86_64\",\"qq_url_arm64\":\"$QQ_URL_ARM64\"}}"
 
       - name: Trigger NapCat NodeLoader docker workflow
         run: |
@@ -151,5 +149,5 @@ jobs:
           curl -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer $GH_TOKEN" \
-            https://api.github.com/repos/NapNeko/NapCatLinuxNodeLoader/actions/workflows/docker-publish.yml/dispatches \
-            -d "{\"ref\":\"main\",\"inputs\":{\"napcat_version\":\"${NAPCAT_VERSION}\",\"qq_url_amd64\":\"${{ env.QQ_URL_X86_64 }}\",\"qq_url_arm64\":\"${{ env.QQ_URL_ARM64 }}\"}}"
+            https://api.github.com/repos/laowumdzz/NapCatLinuxNodeLoader/actions/workflows/docker-publish.yml/dispatches \
+            -d "{\"ref\":\"main\",\"inputs\":{\"napcat_version\":\"${NAPCAT_VERSION}\",\"qq_url_amd64\":\"$QQ_URL_X86_64\",\"qq_url_arm64\":\"$QQ_URL_ARM64\"}}"
