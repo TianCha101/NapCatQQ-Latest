@@ -64,7 +64,7 @@ jobs:
       - name: Checkout NapCatDocs
         uses: actions/checkout@v5
         with:
-          repository: NapNeko/NapCatDocs
+          repository: laowumdzz/NapCatDocs
           token: ${{ secrets.NAPCAT_BUILD }}
           path: napcat-docs
 
