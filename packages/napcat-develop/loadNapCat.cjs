@@ -48,6 +48,8 @@ const itemsToCopy = [
   'QBar.dll',
   'wrapper.node',
   'LightQuic.dll',
+  'crypto.dll',
+  'ssl.dll',
 ];
 
 const win64ItemsToCopy = [
