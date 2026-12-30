@@ -128,6 +128,9 @@ export interface NodeIKernelMsgService {
 
   isGuildChannelSync (): unknown;
 
+  /**
+   * @deprecated
+   */
   getMsgUniqueId (UniqueId: string): string;
 
   isMsgMatched (matchInfo: unknown): unknown;
@@ -252,6 +255,9 @@ export interface NodeIKernelMsgService {
 
   setFocusSession (arg: unknown): unknown;
 
+  /**
+   * @deprecated
+   */
   enableFilterUnreadInfoNotify (arg: unknown): unknown;
 
   enableFilterMsgAbstractNotify (arg: unknown): unknown;
@@ -272,12 +278,24 @@ export interface NodeIKernelMsgService {
 
   getAllDirectSessionUnreadCntInfo (arg: unknown): unknown;
 
+  /**
+   * @deprecated
+   */
   getCategoryUnreadCntInfo (arg: unknown): unknown;
 
+  /**
+   * @deprecated
+   */
   getGuildFeedsUnreadCntInfo (arg: unknown): unknown;
 
+  /**
+   * @deprecated
+   */
   setUnVisibleChannelCntInfo (arg: unknown): unknown;
 
+  /**
+   * @deprecated
+   */
   setUnVisibleChannelTypeCntInfo (arg: unknown): unknown;
 
   setVisibleGuildCntInfo (arg: unknown): unknown;
@@ -286,6 +304,9 @@ export interface NodeIKernelMsgService {
 
   setAllC2CAndGroupMsgRead (): Promise<unknown>;
 
+  /**
+   * @deprecated
+   */
   setGuildMsgRead (arg: unknown): unknown;
 
   setAllGuildMsgRead (arg: unknown): unknown;
@@ -643,6 +664,9 @@ export interface NodeIKernelMsgService {
 
   sendSummonMsg (peer: Peer, MsgElement: unknown, MsgAttributeInfo: unknown): Promise<unknown>;// 频道的东西
 
+  /**
+   * @deprecated
+   */
   outputGuildUnreadInfo (arg: unknown): unknown;
 
   checkMsgWithUrl (arg: unknown): unknown;
@@ -721,10 +745,19 @@ export interface NodeIKernelMsgService {
 
   setSubscribeFolderUsingSmallRedPoint (arg: unknown): unknown;
 
+  /**
+   * @deprecated
+   */
   clearGuildNoticeRedPoint (arg: unknown): unknown;
 
+  /**
+   * @deprecated
+   */
   clearFeedNoticeRedPoint (arg: unknown): unknown;
 
+  /**
+   * @deprecated
+   */
   clearFeedSquareRead (arg: unknown): unknown;
 
   IsC2CStyleChatType (chatType: unknown): unknown;
@@ -733,6 +766,9 @@ export interface NodeIKernelMsgService {
 
   getGuildInteractiveNotification (arg: unknown): unknown;
 
+  /**
+   * @deprecated
+   */
   getGuildNotificationAbstract (arg: unknown): unknown;
 
   setFocusOnBase (arg: unknown): unknown;

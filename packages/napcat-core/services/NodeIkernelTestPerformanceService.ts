@@ -1,5 +1,8 @@
 import { MessageElement, Peer } from '@/napcat-core/types';
 
+/**
+ * @deprecated
+ */
 export interface NodeIkernelTestPerformanceService {
 
   insertMsg(MsgParam: {

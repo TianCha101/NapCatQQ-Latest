@@ -4,6 +4,9 @@ import { GeneralCallResult } from '@/napcat-core/services/common';
 import { FSABRecentContactParams } from '@/napcat-core/types/contact';
 
 export interface NodeIKernelRecentContactService {
+  /**
+   * @deprecated
+   */
   setGuildDisplayStatus (arg1: unknown, arg2: unknown): unknown;
 
   setContactListTop (peer: Peer, isTop: boolean): unknown;

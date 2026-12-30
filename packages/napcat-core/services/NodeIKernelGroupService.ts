@@ -311,6 +311,9 @@ export interface NodeIKernelGroupService {
 
   getMemberInfoForMqqV2 (arg1: string, arg2: Array<unknown>[], arg3: boolean, arg4: string): unknown;
 
+  /**
+   * @deprecated
+   */
   getRecGroups (arg1: string, arg2: unknown, arg3: string): unknown;
 
   getSingleScreenNotifiesV2 (arg1: boolean, arg2: string, arg3: number, arg4: number): unknown;
@@ -337,8 +340,14 @@ export interface NodeIKernelGroupService {
 
   setGroupMsgMaskV2 (arg1: unknown, arg2: unknown): unknown;
 
+  /**
+   * @deprecated
+   */
   getGroupSquareRedpointInfo (arg1: unknown, arg2: unknown): unknown;
 
+  /**
+   * @deprecated
+   */
   getGroupSquareHomeHead (arg1: unknown, arg2: unknown): unknown;
 
   getCapsuleApp (arg1: unknown, arg2: unknown): unknown;
@@ -421,6 +430,9 @@ export interface NodeIKernelGroupService {
 
   setAIOBindGuild (arg: unknown): unknown;
 
+  /**
+   * @deprecated
+   */
   setCapsuleSwitch (arg: unknown): unknown;
 
   setGroupAppList (arg: unknown): unknown;
@@ -465,6 +477,9 @@ export interface NodeIKernelGroupService {
 
   destroyMemberListScene (sceneId: string): void;
 
+  /**
+   * @deprecated
+   */
   clearGroupSquareRedpointCache (arg: unknown): unknown;
 
   checkGroupMemberCache (arrayList: Array<string>): Promise<unknown>;

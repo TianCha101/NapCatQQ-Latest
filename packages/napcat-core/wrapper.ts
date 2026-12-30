@@ -317,6 +317,9 @@ export interface NodeIQQNTWrapperSession {
 
   getSkinService (): NodeIKernelSkinService;
 
+  /**
+   * @deprecated
+   */
   getTestPerformanceService (): NodeIkernelTestPerformanceService;
 
   getQQPlayService (): NodeIKernelQQPlayService;
@@ -341,6 +344,9 @@ export interface NodeIQQNTWrapperSession {
 
   getMSFService (): NodeIKernelMSFService;
 
+  /**
+   * @deprecated
+   */
   getGuildHotUpdateService (): unknown;
 
   getAVSDKService (): unknown;

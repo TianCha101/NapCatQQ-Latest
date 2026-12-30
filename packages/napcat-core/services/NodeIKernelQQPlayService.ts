@@ -1,6 +1,9 @@
 export interface NodeIKernelQQPlayService {
   addKernelQQPlayListener (listener: unknown): number;
 
+  /**
+   * @deprecated
+   */
   removeKernelQQPlayListener (listenerId: number): void;
 
   createLnkShortcut (arg1: string, arg2: string, arg3: string, arg4: string): unknown;
